@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "crowdfunding\\..+"
+        }
+      ],
+      "destination": "https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-13253",
+      "statusCode": 301
+    },
+    {
+      "source": "/self",
+      "destination": "/self-gtld",
+      "statusCode": 301
+    },
+    {
+      "source": "/gtld-journey",
+      "destination": "/self-gtld",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/wordpress/posts",
+      "destination": "https://wordpress.hccf.onmy.cloud/wp-json/wp/v2/posts"
+    },
+    {
+      "source": "/:path((?!api(?:/|$)|assets(?:/|$)|src(?:/|$)|wp-content(?:/|$)|.*\\.[^/]+$).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

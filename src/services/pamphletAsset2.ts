@@ -1,0 +1,1 @@
+export const pamphletImage2 = "/assets/wlist.png";
