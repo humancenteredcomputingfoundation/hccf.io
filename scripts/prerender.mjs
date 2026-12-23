@@ -67,9 +67,13 @@ function renderPage(template, { urlPath, title, description, noindex = false, co
   if (extra.length) html = html.replace('</head>', `    ${extra.join('\n    ')}\n  </head>`);
   if (content !== null) {
     html = html.replace('<div id="root"></div>', `<div id="root">${content}</div>`);
-    // React uses createRoot, not hydrateRoot: remove the server snapshot before client mount.
-    // The initial HTML remains fully crawlable even without JavaScript.
-    html = html.replace('<script type="module"', '<script>document.getElementById("root").replaceChildren();</script>\n    <script type="module"');
+    // React uses createRoot, not hydrateRoot: clear the server snapshot once #root exists.
+    // Because the module script lives in <head>, wait for DOMContentLoaded if #root isn't parsed yet.
+    const clearScript =
+      '<script>(() => { const clear = () => document.getElementById("root")?.replaceChildren(); ' +
+      'if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", clear, { once: true }); ' +
+      'else clear(); })();</script>';
+    html = html.replace('<script type="module"', `${clearScript}\n    <script type="module"`);
   }
   return html;
 }
